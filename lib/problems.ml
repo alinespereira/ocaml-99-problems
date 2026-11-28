@@ -24,7 +24,10 @@ type 'a binary_tree =
 
 type 'a mult_tree = T of 'a * 'a mult_tree list
 
-type 'a graph_term = { nodes : 'a list; edges : ('a * 'a) list }
+type 'a graph_term =
+  { nodes : 'a list
+  ; edges : ('a * 'a) list
+  }
 
 (* ======================================================================== *)
 (* Listas                                                                   *)
@@ -37,26 +40,28 @@ module P01 = struct
     | [] -> None
     | [ el ] -> Some el
     | _ :: tl -> last tl
+  ;;
 end
 
 (** 2. Os dois últimos elementos de uma lista. *)
 module P02 = struct
-  let rec last_two (list: 'a list) : ('a * 'a) option =
+  let rec last_two (list : 'a list) : ('a * 'a) option =
     match list with
-    | []
-    | [ _ ] -> None
-    | [ x ; y ] -> Some (x, y)
+    | [] | [ _ ] -> None
+    | [ x; y ] -> Some (x, y)
     | _ :: tl -> last_two tl
+  ;;
 end
 
 (** 3. K-ésimo elemento (índice começando em 0). *)
 module P03 = struct
-  let rec at (k : int) (list: 'a list) : 'a option =
+  let rec at (k : int) (list : 'a list) : 'a option =
     match list, k with
     | _, _ when k < 0 -> None
     | [], _ -> None
     | hd :: _, 0 -> Some hd
     | _ :: tl, k -> at (k - 1) tl
+  ;;
 end
 
 (** 4. Tamanho de uma lista (bônus: recursão de cauda). *)
@@ -65,6 +70,7 @@ module P04 = struct
     match list with
     | [] -> 0
     | _ :: tl -> 1 + length tl
+  ;;
 end
 
 (** 5. Inverter uma lista. *)
@@ -154,12 +160,14 @@ end
 module P17 = struct
   let split (_l : 'a list) (_n : int) : 'a list * 'a list =
     failwith "TODO: split"
+  ;;
 end
 
 (** 18. Fatia [i..k] (inclusive, índices a partir de 0). *)
 module P18 = struct
   let slice (_l : 'a list) (_i : int) (_k : int) : 'a list =
     failwith "TODO: slice"
+  ;;
 end
 
 (** 19. Rotacionar [n] posições para a esquerda. *)
@@ -169,8 +177,7 @@ end
 
 (** 20. Remover o k-ésimo elemento (índice a partir de 0). *)
 module P20 = struct
-  let remove_at (_k : int) (_l : 'a list) : 'a list =
-    failwith "TODO: remove_at"
+  let remove_at (_k : int) (_l : 'a list) : 'a list = failwith "TODO: remove_at"
 end
 
 (** 21. Inserir um elemento na posição [k] (se [k] >= tamanho, insere no
@@ -178,6 +185,7 @@ end
 module P21 = struct
   let insert_at (_x : 'a) (_k : int) (_l : 'a list) : 'a list =
     failwith "TODO: insert_at"
+  ;;
 end
 
 (** 22. Lista com todos os inteiros de [a] até [b] (decrescente se
@@ -190,12 +198,14 @@ end
 module P23 = struct
   let rand_select (_l : 'a list) (_n : int) : 'a list =
     failwith "TODO: rand_select"
+  ;;
 end
 
 (** 24. Loteria: [n] números distintos sorteados em [1..m]. *)
 module P24 = struct
   let lotto_select (_n : int) (_m : int) : int list =
     failwith "TODO: lotto_select"
+  ;;
 end
 
 (** 25. Permutação aleatória. *)
@@ -207,6 +217,7 @@ end
 module P26 = struct
   let extract (_k : int) (_l : 'a list) : 'a list list =
     failwith "TODO: extract"
+  ;;
 end
 
 (** 27. Agrupar os elementos de um conjunto em subconjuntos disjuntos com os
@@ -214,6 +225,7 @@ end
 module P27 = struct
   let group (_l : 'a list) (_sizes : int list) : 'a list list list =
     failwith "TODO: group"
+  ;;
 end
 
 (** 28. Ordenar uma lista de listas por tamanho e por frequência do tamanho.
@@ -221,9 +233,11 @@ end
 module P28 = struct
   let length_sort (_l : 'a list list) : 'a list list =
     failwith "TODO: length_sort"
+  ;;
 
   let frequency_sort (_l : 'a list list) : 'a list list =
     failwith "TODO: frequency_sort"
+  ;;
 end
 
 (* ======================================================================== *)
@@ -274,8 +288,7 @@ end
 
 (** 39. Todos os primos no intervalo [a..b]. *)
 module P39 = struct
-  let all_primes (_a : int) (_b : int) : int list =
-    failwith "TODO: all_primes"
+  let all_primes (_a : int) (_b : int) : int list = failwith "TODO: all_primes"
 end
 
 (** 40. Conjectura de Goldbach: dois primos cuja soma é [n] (o menor primo
@@ -290,10 +303,13 @@ end
 module P41 = struct
   let goldbach_list (_a : int) (_b : int) : (int * (int * int)) list =
     failwith "TODO: goldbach_list"
+  ;;
 
   let goldbach_limit (_a : int) (_b : int) (_lim : int)
-      : (int * (int * int)) list =
+    : (int * (int * int)) list
+    =
     failwith "TODO: goldbach_limit"
+  ;;
 end
 
 (* ======================================================================== *)
@@ -309,8 +325,10 @@ module P46 = struct
     | Or of bool_expr * bool_expr
 
   let table2 (_a : string) (_b : string) (_expr : bool_expr)
-      : (bool * bool * bool) list =
+    : (bool * bool * bool) list
+    =
     failwith "TODO: table2"
+  ;;
 end
 
 (** 48. Tabela-verdade para uma lista de variáveis. *)
@@ -322,8 +340,10 @@ module P48 = struct
     | Or of bool_expr * bool_expr
 
   let table (_vars : string list) (_expr : bool_expr)
-      : ((string * bool) list * bool) list =
+    : ((string * bool) list * bool) list
+    =
     failwith "TODO: table"
+  ;;
 end
 
 (** 49. Código de Gray de [n] bits. *)
@@ -336,6 +356,7 @@ end
 module P50 = struct
   let huffman (_fs : (string * int) list) : (string * string) list =
     failwith "TODO: huffman"
+  ;;
 end
 
 (* ======================================================================== *)
@@ -344,21 +365,20 @@ end
 
 (** 55. Árvores completamente balanceadas com [n] nós (valor ['x']). *)
 module P55 = struct
-  let cbal_tree (_n : int) : char binary_tree list =
-    failwith "TODO: cbal_tree"
+  let cbal_tree (_n : int) : char binary_tree list = failwith "TODO: cbal_tree"
 end
 
 (** 56. Árvores simétricas (a subárvore direita é o espelho da esquerda,
     considerando só a estrutura). *)
 module P56 = struct
-  let is_symmetric (_t : 'a binary_tree) : bool =
-    failwith "TODO: is_symmetric"
+  let is_symmetric (_t : 'a binary_tree) : bool = failwith "TODO: is_symmetric"
 end
 
 (** 57. Árvore binária de busca a partir de uma lista. *)
 module P57 = struct
   let insert (_t : 'a binary_tree) (_x : 'a) : 'a binary_tree =
     failwith "TODO: insert"
+  ;;
 
   let construct (_l : 'a list) : 'a binary_tree = failwith "TODO: construct"
 end
@@ -367,12 +387,12 @@ end
 module P58 = struct
   let sym_cbal_trees (_n : int) : char binary_tree list =
     failwith "TODO: sym_cbal_trees"
+  ;;
 end
 
 (** 59. Árvores balanceadas por altura, com altura [h]. *)
 module P59 = struct
-  let hbal_tree (_h : int) : char binary_tree list =
-    failwith "TODO: hbal_tree"
+  let hbal_tree (_h : int) : char binary_tree list = failwith "TODO: hbal_tree"
 end
 
 (** 60. Árvores balanceadas por altura com um dado número de nós. *)
@@ -384,6 +404,7 @@ module P60 = struct
 
   let hbal_tree_nodes (_n : int) : char binary_tree list =
     failwith "TODO: hbal_tree_nodes"
+  ;;
 end
 
 (** 61A. Contar as folhas. *)
@@ -405,45 +426,50 @@ end
 module P62B = struct
   let at_level (_t : 'a binary_tree) (_level : int) : 'a list =
     failwith "TODO: at_level"
+  ;;
 end
 
 (** 63. Árvore binária completa. *)
 module P63 = struct
   let complete_binary_tree (_l : 'a list) : 'a binary_tree =
     failwith "TODO: complete_binary_tree"
+  ;;
 
   let is_complete_binary_tree (_n : int) (_t : 'a binary_tree) : bool =
     failwith "TODO: is_complete_binary_tree"
+  ;;
 end
 
 (** 64. Layout (1): x = posição em ordem simétrica, y = profundidade. *)
 module P64 = struct
-  let layout_binary_tree_1 (_t : 'a binary_tree)
-      : ('a * int * int) binary_tree =
+  let layout_binary_tree_1 (_t : 'a binary_tree) : ('a * int * int) binary_tree =
     failwith "TODO: layout_binary_tree_1"
+  ;;
 end
 
 (** 65. Layout (2): distância horizontal constante em cada nível. *)
 module P65 = struct
-  let layout_binary_tree_2 (_t : 'a binary_tree)
-      : ('a * int * int) binary_tree =
+  let layout_binary_tree_2 (_t : 'a binary_tree) : ('a * int * int) binary_tree =
     failwith "TODO: layout_binary_tree_2"
+  ;;
 end
 
 (** 66. Layout (3): layout compacto e simétrico. *)
 module P66 = struct
-  let layout_binary_tree_3 (_t : 'a binary_tree)
-      : ('a * int * int) binary_tree =
+  let layout_binary_tree_3 (_t : 'a binary_tree) : ('a * int * int) binary_tree =
     failwith "TODO: layout_binary_tree_3"
+  ;;
 end
 
 (** 67. Representação em string: ["a(b(d,e),c(,f(g,)))"]. *)
 module P67 = struct
   let string_of_tree (_t : char binary_tree) : string =
     failwith "TODO: string_of_tree"
+  ;;
 
   let tree_of_string (_s : string) : char binary_tree =
     failwith "TODO: tree_of_string"
+  ;;
 end
 
 (** 68. Sequências em pré-ordem e em ordem simétrica. *)
@@ -453,6 +479,7 @@ module P68 = struct
 
   let pre_in_tree (_pre : 'a list) (_ino : 'a list) : 'a binary_tree =
     failwith "TODO: pre_in_tree"
+  ;;
 end
 
 (** 69. Representação "dotstring": pré-ordem com ['.'] para cada subárvore
@@ -460,9 +487,11 @@ end
 module P69 = struct
   let dotstring_of_tree (_t : char binary_tree) : string =
     failwith "TODO: dotstring_of_tree"
+  ;;
 
   let tree_of_dotstring (_s : string) : char binary_tree =
     failwith "TODO: tree_of_dotstring"
+  ;;
 end
 
 (* ======================================================================== *)
@@ -473,9 +502,11 @@ end
 module P70A = struct
   let string_of_tree (_t : char mult_tree) : string =
     failwith "TODO: string_of_tree"
+  ;;
 
   let tree_of_string (_s : string) : char mult_tree =
     failwith "TODO: tree_of_string"
+  ;;
 end
 
 (** 70B. Contar os nós. *)
@@ -514,59 +545,67 @@ end
 module P80 = struct
   let graph_of_edge_clauses (_edges : ('a * 'a) list) : 'a graph_term =
     failwith "TODO: graph_of_edge_clauses"
+  ;;
 
   let edge_clauses_of_graph (_g : 'a graph_term) : ('a * 'a) list =
     failwith "TODO: edge_clauses_of_graph"
+  ;;
 
   let adjacency_of_graph (_g : 'a graph_term) : ('a * 'a list) list =
     failwith "TODO: adjacency_of_graph"
+  ;;
 
   let graph_of_adjacency (_adj : ('a * 'a list) list) : 'a graph_term =
     failwith "TODO: graph_of_adjacency"
+  ;;
 
   let graph_of_human (_s : string) : char graph_term =
     failwith "TODO: graph_of_human"
+  ;;
 
   let human_of_graph (_g : char graph_term) : string =
     failwith "TODO: human_of_graph"
+  ;;
 end
 
 (** 81. Todos os caminhos acíclicos de [a] até [b]. *)
 module P81 = struct
   let paths (_g : 'a graph_term) (_a : 'a) (_b : 'a) : 'a list list =
     failwith "TODO: paths"
+  ;;
 end
 
 (** 82. Todos os ciclos começando (e terminando) em [a]. *)
 module P82 = struct
   let cycles (_g : 'a graph_term) (_a : 'a) : 'a list list =
     failwith "TODO: cycles"
+  ;;
 end
 
 (** 83. Todas as árvores geradoras; [is_tree] e [is_connected]. *)
 module P83 = struct
-  let s_tree (_g : 'a graph_term) : 'a graph_term list =
-    failwith "TODO: s_tree"
-
+  let s_tree (_g : 'a graph_term) : 'a graph_term list = failwith "TODO: s_tree"
   let is_tree (_g : 'a graph_term) : bool = failwith "TODO: is_tree"
   let is_connected (_g : 'a graph_term) : bool = failwith "TODO: is_connected"
 end
 
 (** 84. Árvore geradora mínima de um grafo rotulado (dica: Prim). *)
 module P84 = struct
-  type ('a, 'b) labeled_graph = {
-    nodes : 'a list;
-    labeled_edges : ('a * 'a * 'b) list;
-  }
+  type ('a, 'b) labeled_graph =
+    { nodes : 'a list
+    ; labeled_edges : ('a * 'a * 'b) list
+    }
 
   let ms_tree (_g : ('a, 'b) labeled_graph) : ('a, 'b) labeled_graph =
     failwith "TODO: ms_tree"
+  ;;
 end
 
 (** 85. Isomorfismo de grafos. *)
 module P85 = struct
   let isomorphic (_g1 : 'a graph_term) (_g2 : 'b graph_term) : bool =
     failwith "TODO: isomorphic"
+  ;;
 end
 
 (** 86. Grau dos nós e coloração (Welsh-Powell). As cores são inteiros a
@@ -576,9 +615,11 @@ module P86 = struct
 
   let sort_by_degree (_g : 'a graph_term) : 'a list =
     failwith "TODO: sort_by_degree"
+  ;;
 
   let coloring (_g : 'a graph_term) : ('a * int) list =
     failwith "TODO: coloring"
+  ;;
 end
 
 (** 87. Busca em profundidade. [M.dfs_fold g n f acc] aplica [f] aos nós
@@ -598,10 +639,11 @@ module P87 = struct
 
     let of_adjacency (_l : (node * node list) list) : t =
       failwith "TODO: of_adjacency"
+    ;;
 
-    let dfs_fold (_g : t) (_n : node) (_f : 'a -> node -> 'a) (_acc : 'a) : 'a
-        =
+    let dfs_fold (_g : t) (_n : node) (_f : 'a -> node -> 'a) (_acc : 'a) : 'a =
       failwith "TODO: dfs_fold"
+    ;;
   end
 end
 
@@ -609,6 +651,7 @@ end
 module P88 = struct
   let connected_components (_g : 'a graph_term) : 'a list list =
     failwith "TODO: connected_components"
+  ;;
 end
 
 (** 89. Grafos bipartidos. *)
@@ -621,6 +664,7 @@ end
 module P90 = struct
   let k_regular (_n : int) (_k : int) : int graph_term list =
     failwith "TODO: k_regular"
+  ;;
 end
 
 (* ======================================================================== *)
@@ -632,15 +676,18 @@ end
 module P91 = struct
   let queens_positions (_n : int) : int list list =
     failwith "TODO: queens_positions"
+  ;;
 end
 
 (** 92. Passeio do cavalo num tabuleiro [n]x[n] (coordenadas de 1 a [n]). *)
 module P92 = struct
   let jump (_n : int) (_pos : int * int) : (int * int) list =
     failwith "TODO: jump"
+  ;;
 
   let knights_tour (_n : int) (_start : int * int) : (int * int) list option =
     failwith "TODO: knights_tour"
+  ;;
 end
 
 (** 93. Conjectura de Von Koch: numerar os nós de uma árvore com 1..N de modo
@@ -648,6 +695,7 @@ end
 module P93 = struct
   let von_koch (_t : 'a graph_term) : ('a * int) list option =
     failwith "TODO: von_koch"
+  ;;
 end
 
 (** 94. Quebra-cabeça aritmético: inserir operadores (e parênteses) entre os
@@ -682,6 +730,7 @@ end
 module P97 = struct
   let sudoku (_board : int list list) : int list list option =
     failwith "TODO: sudoku"
+  ;;
 end
 
 (** 98. Nonogramas: recebe as sequências das linhas e das colunas e devolve a
@@ -692,8 +741,10 @@ module P98 = struct
     | X
 
   let solve (_rows : int list list) (_cols : int list list)
-      : element list list option =
+    : element list list option
+    =
     failwith "TODO: solve"
+  ;;
 end
 
 (** 99. Palavras cruzadas. O [framework] é uma lista de linhas: ['.'] é uma
@@ -702,6 +753,8 @@ end
     exatamente uma vez. *)
 module P99 = struct
   let solve (_words : string list) (_framework : string list)
-      : string list option =
+    : string list option
+    =
     failwith "TODO: solve"
+  ;;
 end
