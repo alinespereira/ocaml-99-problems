@@ -57,12 +57,14 @@ module P03 = struct
     | [], _ -> None
     | hd :: _, 0 -> Some hd
     | _ :: tl, k -> at (k - 1) tl
-
 end
 
 (** 4. Tamanho de uma lista (bônus: recursão de cauda). *)
 module P04 = struct
-  let length (_l : 'a list) : int = failwith "TODO: length"
+  let rec length (list : 'a list) : int =
+    match list with
+    | [] -> 0
+    | _ :: tl -> 1 + length tl
 end
 
 (** 5. Inverter uma lista. *)
