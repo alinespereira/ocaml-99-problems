@@ -29,6 +29,23 @@ type 'a graph_term =
   ; edges : ('a * 'a) list
   }
 
+type 'a rle =
+  | One of 'a
+  | Many of int * 'a
+
+let rle_incr rle =
+  match rle with
+  | One x -> Many (2, x)
+  | Many (n, x) -> Many (n + 1, x)
+;;
+
+let rle_decr rle =
+  match rle with
+  | One x -> invalid_arg "rle_decr (One x)"
+  | Many (2, x) -> One x
+  | Many (n, x) -> Many (n - 1, x)
+;;
+
 (* ======================================================================== *)
 (* Listas                                                                   *)
 (* ======================================================================== *)
@@ -87,7 +104,7 @@ end
 
 (** 6. Palíndromo. *)
 module P06 = struct
-  let is_palindrome (_l : 'a list) : bool = failwith "TODO: is_palindrome"
+  let is_palindrome (list : 'a list) : bool = Poly.equal list (P05.rev list)
 end
 
 (** 7. Achatar uma lista aninhada. *)
@@ -96,59 +113,128 @@ module P07 = struct
     | One of 'a
     | Many of 'a node list
 
-  let flatten (_l : 'a node list) : 'a list = failwith "TODO: flatten"
+  let flatten (list : 'a node list) : 'a list =
+    let rec go list acc =
+      match list with
+      | [] -> acc
+      | One x :: rest -> go rest (x :: acc)
+      | Many xs :: rest -> go rest (go xs acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 8. Eliminar duplicatas consecutivas. *)
 module P08 = struct
-  let compress (_l : 'a list) : 'a list = failwith "TODO: compress"
+  let compress (list : 'a list) : 'a list =
+    let rec go list acc =
+      match list, acc with
+      | [], _ -> acc
+      | hd :: tl, [] -> go tl [ hd ]
+      | hdl :: tll, hda :: tla when Poly.equal hdl hda -> go tll acc
+      | hdl :: tll, hda :: tla -> go tll (hdl :: acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 9. Agrupar duplicatas consecutivas em sublistas. *)
 module P09 = struct
-  let pack (_l : 'a list) : 'a list list = failwith "TODO: pack"
+  let pack (list : 'a list) : 'a list list =
+    let rec go list pack acc =
+      match list, pack with
+      | [], [] -> acc
+      | [], _ -> pack :: acc
+      | hd :: tl, [] -> go tl [ hd ] acc
+      | hdl :: tll, hdp :: _ when Poly.equal hdl hdp -> go tll (hdl :: pack) acc
+      | hdl :: tll, _ -> go tll [ hdl ] (pack :: acc)
+    in
+    go list [] [] |> P05.rev
+  ;;
 end
 
 (** 10. Run-length encoding. *)
 module P10 = struct
-  let encode (_l : 'a list) : (int * 'a) list = failwith "TODO: encode"
+  let encode (list : 'a list) : (int * 'a) list =
+    let rec go packed acc =
+      match packed with
+      | [] -> acc
+      | (hd :: _ as h) :: tl -> go tl ((P04.length h, hd) :: acc)
+      | [] :: tl -> go tl acc
+    in
+    go (P09.pack list) [] |> P05.rev
+  ;;
 end
 
 (** 11. Run-length encoding modificado. *)
 module P11 = struct
-  type 'a rle =
-    | One of 'a
-    | Many of int * 'a
-
-  let encode (_l : 'a list) : 'a rle list = failwith "TODO: encode"
+  let encode (list : 'a list) : 'a rle list =
+    let rec go encoded acc =
+      match encoded with
+      | [] -> acc
+      | (1, el) :: rest -> go rest (One el :: acc)
+      | (n, el) :: rest -> go rest (Many (n, el) :: acc)
+    in
+    go (P10.encode list) [] |> P05.rev
+  ;;
 end
 
 (** 12. Decodificar uma lista run-length. *)
 module P12 = struct
-  type 'a rle = 'a P11.rle =
-    | One of 'a
-    | Many of int * 'a
-
-  let decode (_l : 'a rle list) : 'a list = failwith "TODO: decode"
+  let decode (list : 'a rle list) : 'a list =
+    let rec go list acc =
+      match list, acc with
+      | [], _ -> acc
+      | One x :: rest, _ -> go rest (x :: acc)
+      | (Many (_, x) as hd) :: rest, _ -> go (rle_decr hd :: rest) (x :: acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 13. Run-length encoding direto (sem criar as sublistas de [pack]). *)
 module P13 = struct
-  type 'a rle = 'a P11.rle =
-    | One of 'a
-    | Many of int * 'a
-
-  let encode (_l : 'a list) : 'a rle list = failwith "TODO: encode"
+  let encode (list : 'a list) : 'a rle list =
+    let rec go list acc =
+      match list, acc with
+      | [], _ -> acc
+      | hd :: tl, [] -> go tl [ One hd ]
+      | (hd :: tl, (One x as hda) :: tla | hd :: tl, (Many (_, x) as hda) :: tla)
+        when Poly.equal hd x -> go tl (rle_incr hda :: tla)
+      | hd :: tl, One hda :: tla -> go tl (One hd :: acc)
+      | hd :: tl, Many (n, x) :: tla -> go tl (One hd :: acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 14. Duplicar os elementos. *)
 module P14 = struct
-  let duplicate (_l : 'a list) : 'a list = failwith "TODO: duplicate"
+  let duplicate (list : 'a list) : 'a list =
+    let rec go list acc =
+      match list with
+      | [] -> acc
+      | hd :: tl -> go tl (hd :: hd :: acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 15. Replicar os elementos [n] vezes. *)
 module P15 = struct
-  let replicate (_l : 'a list) (_n : int) : 'a list = failwith "TODO: replicate"
+  let replicate (list : 'a list) (n : int) : 'a list =
+    let rec prepend s n acc =
+      match n with
+      | 0 -> acc
+      | n -> prepend s (n - 1) (s :: acc)
+    in
+    let rec go list acc =
+      match list with
+      | [] -> acc
+      | hd :: tl -> go tl (prepend hd n acc)
+    in
+    go list [] |> P05.rev
+  ;;
 end
 
 (** 16. Remover cada n-ésimo elemento. *)

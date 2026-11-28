@@ -179,8 +179,8 @@ let rle_list =
 ;;
 
 let pp_rle fmt = function
-  | P11.One x -> Format.fprintf fmt "One %S" x
-  | P11.Many (n, x) -> Format.fprintf fmt "Many (%d, %S)" n x
+  | One x -> Format.fprintf fmt "One %S" x
+  | Many (n, x) -> Format.fprintf fmt "Many (%d, %S)" n x
 ;;
 
 let rle = Alcotest.testable pp_rle ( = )
