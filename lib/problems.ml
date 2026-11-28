@@ -69,7 +69,14 @@ end
 
 (** 5. Inverter uma lista. *)
 module P05 = struct
-  let rev (_l : 'a list) : 'a list = failwith "TODO: rev"
+  let rev (list : 'a list) : 'a list =
+    let rec go list acc =
+      match list with
+      | [] -> acc
+      | hd :: tl -> go tl (hd :: acc)
+    in
+    go list []
+  ;;
 end
 
 (** 6. Palíndromo. *)
