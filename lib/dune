@@ -1,0 +1,5 @@
+(library
+ (name problems)
+ (libraries core)
+ (preprocess
+  (pps ppx_jane)))
