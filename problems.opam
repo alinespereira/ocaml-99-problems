@@ -6,6 +6,8 @@ description:
 maintainer: ["line.asramos@gmail.com"]
 authors: ["line.asramos@gmail.com"]
 tags: ["exercises" "99 problems" "core" "alcotest"]
+homepage: "https://github.com/alinespereira/ocaml-99-problems"
+bug-reports: "https://github.com/alinespereira/ocaml-99-problems/issues"
 depends: [
   "ocaml" {>= "5.0"}
   "dune" {>= "3.25"}
@@ -28,4 +30,5 @@ build: [
     "@doc" {with-doc}
   ]
 ]
+dev-repo: "git+https://github.com/alinespereira/ocaml-99-problems.git"
 x-maintenance-intent: ["(latest)"]

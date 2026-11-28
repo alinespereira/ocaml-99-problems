@@ -4,6 +4,9 @@
 
 (generate_opam_files true)
 
+(source
+ (github alinespereira/ocaml-99-problems))
+
 (authors "line.asramos@gmail.com")
 
 (maintainers "line.asramos@gmail.com")
