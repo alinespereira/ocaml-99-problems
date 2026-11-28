@@ -1,5 +1,7 @@
 (library
  (name problems)
  (libraries core)
+ (flags
+  (:standard -w +8+9+39))
  (preprocess
   (pps ppx_jane)))
